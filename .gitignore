@@ -1,0 +1,9 @@
+# Never publish these
+private/
+*.pdf
+*_graded.docx
+*Correction*symbols*
+.DS_Store
+*.mp4
+*.mov
+node_modules/
