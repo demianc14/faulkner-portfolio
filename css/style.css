@@ -90,7 +90,7 @@ nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--ac
   .bar { justify-content: center; padding-block: .4rem; }
   .brand { min-height: 36px; }
   nav ul { justify-content: center; gap: 0 .9rem; }
-  nav a { font-size: .68rem; letter-spacing: .1em; min-height: 40px; }
+  nav a { font-size: .72rem; letter-spacing: .1em; min-height: 44px; }
 }
 
 /* ---------- sections ---------- */
@@ -130,7 +130,7 @@ nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--ac
 .byline { color: var(--muted); font-size: .72rem; margin: 0; }
 .hero-credit {
   position: absolute; right: var(--gutter); bottom: 1rem; margin: 0;
-  font-size: .62rem; color: var(--muted); letter-spacing: .1em; text-align: right; max-width: 60%;
+  font-size: .7rem; color: var(--muted); letter-spacing: .1em; text-align: right; max-width: 60%;
 }
 @media (max-width: 40rem) {
   .hero { min-height: auto; }
@@ -167,10 +167,10 @@ nav a[aria-current="page"] { color: var(--accent); border-bottom-color: var(--ac
 /* ---------- figures ---------- */
 figure { margin: 0; }
 figcaption { display: flex; flex-direction: column; gap: .3rem; padding-top: .9rem; }
-.plate-no { color: var(--accent); font-size: .66rem; }
+.plate-no { color: var(--accent); font-size: .72rem; }
 .story { color: var(--text); font-size: .74rem; }
 .cap { color: var(--text); font-style: italic; font-size: 1rem; line-height: 1.5; }
-.credit { color: var(--muted); font-size: .62rem; }
+.credit { color: var(--muted); font-size: .7rem; }
 .plate img { border: 1px solid var(--border); background: var(--surface); }
 
 /* ---------- gallery ---------- */
@@ -257,3 +257,35 @@ figcaption { display: flex; flex-direction: column; gap: .3rem; padding-top: .9r
   .site-header, .site-footer, .download, .essay-lead, .plate { display: none; }
   body { background: #fff; color: #000; }
 }
+
+/* ---------- audit additions ---------- */
+/* paper grain over everything, purely decorative */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; opacity: .07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 .9 0 0 0 0 .75 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* one orchestrated entrance on the home hero */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes settle { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero-img { animation: settle 2.4s var(--ease) both; }
+.hero-inner > * { animation: rise .9s var(--ease) both; }
+.hero-inner > :nth-child(1) { animation-delay: .15s; }
+.hero-inner > :nth-child(2) { animation-delay: .3s; }
+.hero-inner > :nth-child(3) { animation-delay: .5s; }
+.hero-inner > :nth-child(4) { animation-delay: .7s; }
+/* featured first plate in the gallery */
+@media (min-width: 64rem) {
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery .plate:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 2fr 1fr; gap: 2.5rem; align-items: end; }
+  .gallery .plate:first-child figcaption { padding: 0 0 .5rem; }
+  .gallery .plate:first-child .cap { font-size: 1.35rem; }
+  .gallery .plate.tall { grid-row: span 2; }
+  .gallery .plate.tall img { aspect-ratio: auto; }
+}
+/* essay-to-essay navigation */
+.pager { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid var(--border); }
+.pager a { display: flex; flex-direction: column; gap: .35rem; padding: 1.1rem 1.25rem; border: 1px solid var(--border); text-decoration: none; color: var(--text); transition: border-color .2s; }
+.pager a:hover { border-color: var(--accent); }
+.pager .dir { font-family: var(--sans); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.pager .next { text-align: right; }
+@media (prefers-reduced-motion: reduce) { .hero-img, .hero-inner > * { animation: none !important; } }
